@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8" />
+<title>TDG Research Dashboard — બધા પાનાની સમજ</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Nirmala UI", "Segoe UI", sans-serif;
+    color: #1c1915;
+    background: #fff;
+    font-size: 11.5pt;
+    line-height: 1.55;
+  }
+  h1 { font-size: 26pt; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.02em; }
+  h2 {
+    font-size: 18pt;
+    margin: 0 0 6px;
+    page-break-before: always;
+    color: #8a3e12;
+  }
+  h2.first { page-break-before: auto; }
+  h3 { font-size: 13pt; margin: 16px 0 6px; }
+  p { margin: 0 0 8px; }
+  .kicker { color: #8a3e12; font-weight: 700; letter-spacing: 0.08em; font-size: 10pt; margin: 0 0 8px; }
+  .muted { color: #5c564e; }
+  .cover { padding-top: 28mm; }
+  .rule { height: 4px; width: 72px; background: #c56a32; margin: 14px 0 18px; }
+  ul { margin: 6px 0 12px; padding-left: 18px; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; page-break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid #e4ddd4; }
+  th { font-size: 10pt; color: #8a3e12; font-weight: 700; }
+  .toc { list-style: none; padding: 0; }
+  .toc li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted #d9d0c6; padding: 5px 0; }
+  .tag { display: inline-block; background: #f4ebe3; color: #8a3e12; border-radius: 99px; padding: 1px 8px; font-size: 9.5pt; font-weight: 700; }
+  .note { background: #f7f4ef; border-left: 3px solid #c56a32; padding: 8px 12px; margin: 10px 0 14px; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <p class="kicker">TDG RESEARCH</p>
+  <h1>બધા ડેશબોર્ડની સમજ</h1>
+  <div class="rule"></div>
+  <p>આ માર્ગદર્શિકા ડાબી બાજુના દરેક પાના વિશે છે: પાનું કયો સવાલ પૂછે છે, કાર્ડ શું ગણે છે, ચાર્ટ કઈ જૂથની વાત કરે છે, અને સંખ્યા પર ક્લિક કરતાં કઈ યાદી ખુલે છે.</p>
+  <p class="muted">પાનાં પરના નામ અંગ્રેજીમાં છે, કારણ કે સ્ક્રીન પર એ જ લખાણ દેખાય છે. અર્થ ગુજરાતીમાં છે.</p>
+</section>
+
+<h2 class="first">કેવી રીતે વાંચવું</h2>
+<ul class="toc">
+  <li><span>SOP</span><span>સમય ક્યાં જાય છે</span></li>
+  <li><span>Backorder</span><span>શોર્ટેજ કેટલો વખત રહે છે</span></li>
+  <li><span>Parts</span><span>કયો પાર્ટ વારંવાર શોર્ટ પડે છે</span></li>
+  <li><span>RMA</span><span>પાછું ફરેલું માલ અને કારણ</span></li>
+  <li><span>Design</span><span>પાર્ટ નંબર કેટલા દિવસે મળે છે</span></li>
+  <li><span>Purchasing</span><span>ખરીદીની લાઇન હજુ શોર્ટ છે</span></li>
+  <li><span>Sales</span><span>ઓર્ડર બુકમાં શું ખુલ્લું છે</span></li>
+  <li><span>Inventory</span><span>હાલનો સ્ટોક</span></li>
+  <li><span>MPF</span><span>વિનંતીથી પિક સુધી</span></li>
+</ul>
+<p>ઉપરની <b>Window</b> વિન્ડો કાર્ડ અને ચાર્ટ કયા સમયગાળાના છે એ નક્કી કરે છે. વિકલ્પ છે: છેલ્લા 12, 24 અથવા 36 મહિના, અને 2015થી બધું. મોટા ભાગના પાનાં <b>Last 24 months</b> પર ખુલે છે. RMA <b>All since 2015</b> પર ખુલે છે. Sales <b>All orders</b> પર ખુલે છે.</p>
+<p>2015 પહેલાંની તારીખ સામાન્ય પાનાં પર ગણાતી નથી. Sales અલગ છે: એ 27 ફેબ્રુઆરી 2008થીની બધી ઓર્ડર લે છે.</p>
+<div class="note">
+  <b>મહિના નિયમ.</b> Month by monthમાં એક મહિનો એ મહિને આવેલા રેકોર્ડનો છે. Completed, Closed, Filled કે Still open એ જ જૂથની હાલની સ્થિતિ છે. એ મહિને જે કામ પૂરું થયું એ અલગ ગણતરી નથી.
+</div>
+<p>કાર્ડ, ચાર્ટની ફાંક, મહિનો કે પટ્ટી પર ક્લિક કરો તો એ જૂથની યાદી ખુલે છે. યાદીમાંથી પાછા આવવા Back છે. કેટલાક કાર્ડ, જેમ કે Customers કે Locations, ફક્ત ગણતરી બતાવે છે અને યાદી ખોલતા નથી. એ પાનાંની અંદર લખ્યું છે.</p>
+<p>કાર્ડની જમણી બાજુની પાતળી લીટી sparkline છે. એ મહિના પ્રમાણેની હલચલ છે. Inventory હાલનો સ્ટોક છે, એટલે ત્યાં આ લીટી નથી.</p>
+
+<h2>SOP</h2>
+<p class="kicker">WHERE TIME GOES, AND WHICH SOP TO OPEN</p>
+<p>SOP પાનું ઓર્ડર એન્ટ્રીથી ડિલિવરી સુધીનો સમય બતાવે છે. ડેટા SOP ડેટાબેઝની SOP અને lead hand એન્ટ્રી છે. ફિલ્ટર છે Customer, Program, Lead hand અને Location.</p>
+<table>
+  <tr><th>કાર્ડ</th><th>શું ગણે છે</th></tr>
+  <tr><td>Tracked</td><td>આ વિન્ડોમાં આવેલી SOP</td></tr>
+  <tr><td>Completed</td><td>પૂરી થયેલી SOP. નોંધમાં સામાન્ય કુલ દિવસો</td></tr>
+  <tr><td>Open now</td><td>હજુ ખુલ્લી SOP</td></tr>
+  <tr><td>Past ODD</td><td>ખુલ્લી છે અને વચનની તારીખ વીતી ગઈ છે</td></tr>
+  <tr><td>Stuck in production</td><td>પ્રોડક્શનમાં 21 દિવસથી વધુ બેઠી છે</td></tr>
+  <tr><td>Stuck in QA</td><td>QAમાં 7 દિવસથી વધુ બેઠી છે</td></tr>
+  <tr><td>Waiting production</td><td>પ્રોડક્શનની રાહમાં 21 દિવસથી વધુ</td></tr>
+  <tr><td>Finished late</td><td>પૂરી થઈ, પણ ODD પછી</td></tr>
+  <tr><td>Rework</td><td>પાછી પ્રોડક્શનમાં મોકલાઈ</td></tr>
+  <tr><td>Open backorders</td><td>એ SOP પર હજુ પાર્ટ શોર્ટ છે</td></tr>
+  <tr><td>Flagged purchasing</td><td>Lead hand હજુ ખરીદીની રાહ જુએ છે</td></tr>
+  <tr><td>Flagged design</td><td>Lead hand હજુ ડિઝાઇનની રાહ જુએ છે</td></tr>
+</table>
+<h3>ચાર્ટ</h3>
+<ul>
+  <li><b>Completed against open</b> — પૂરી અને ખુલ્લી SOP.</li>
+  <li><b>Open work by stage</b> — ખુલ્લી SOP હમણાં કયા તબક્કે છે: order entry, waiting production, production, waiting QA, QA, shipping.</li>
+  <li><b>How long a SOP took</b> — પૂરી SOPને એન્ટ્રીથી ડિલિવરી સુધી કેટલા દિવસ લાગ્યા. પટ્ટા 0–7, 8–14, 15–30, 31–60, 61–90, 91–180 અને 180થી વધુ દિવસના છે.</li>
+  <li><b>Trend</b> — દરેક બિંદુ એક મહિનો છે. Arrived એ મહિને દાખલ થયેલી SOP. Completed અને Still open એ જ જૂથની હાલની સ્થિતિ છે.</li>
+  <li><b>On time</b> — વચનની તારીખ ધરાવતી પૂરી SOPમાંથી કેટલી ODD પર કે એ પહેલાં મોકલાઈ. ગેજ પર ક્લિક કરતાં એ યાદી ખુલે છે.</li>
+  <li><b>Production time against total cycle</b> — દરેક બિંદુ એક પૂરી SOP છે. એમ્બર બિંદુ ODD પછી પૂરી થયેલી છે. બિંદુ પર ક્લિક કરતાં એ SOP ખુલે છે.</li>
+  <li><b>All total / Month by month</b> — ઉપર બધા વર્ષની ત્રણ સંખ્યા: કુલ SOP, પૂરી, હજુ ખુલ્લી. પછી પસંદ કરેલા વર્ષની એ જ ત્રણ સંખ્યા, અને મહિના પ્રમાણેના સ્તંભ.</li>
+  <li><b>Median days by stage</b> — પૂરી SOPમાં દરેક તબક્કાના સામાન્ય દિવસો.</li>
+  <li><b>Customers, Programs, Lead hands</b> — પટ્ટીની લંબાઈ સામાન્ય સમય છે. નામ પર ક્લિક કરતાં એ SOP ખુલે છે.</li>
+</ul>
+
+<h2>Backorder</h2>
+<p class="kicker">WHO IS SHORT, AND HOW LONG A SHORTAGE WAITS</p>
+<p>Backorder એ SOP પરની પાર્ટ શોર્ટેજ છે. એક હાર એક શોર્ટેજ છે. શરૂઆત notice તારીખ છે. જ્યારે મળેલો જથ્થો જરૂરી જથ્થાને પકડી લે છે ત્યારે હાર cleared થાય છે. ફિલ્ટર SOP જેવા છે: Customer, Program, Lead hand, Location.</p>
+<table>
+  <tr><th>કાર્ડ</th><th>શું ગણે છે</th></tr>
+  <tr><td>Backorder lines</td><td>આ વિન્ડોની શોર્ટેજ હાર</td></tr>
+  <tr><td>Still short</td><td>હજુ મળ્યું નથી. નોંધમાં હજુ રાહ જોતી હારનો સામાન્ય સમય</td></tr>
+  <tr><td>Cleared</td><td>પૂરી થયેલી શોર્ટેજ. નોંધમાં સાફ થવાનો સામાન્ય સમય</td></tr>
+  <tr><td>Open over 30 days</td><td>30 દિવસથી વધુથી ખુલ્લી છે</td></tr>
+  <tr><td>Parts still short</td><td>હજુ શોર્ટ પાર્ટની સંખ્યા, અને બાકી ટુકડા</td></tr>
+  <tr><td>SOPs with a shortage</td><td>જે SOP પર હજુ શોર્ટેજ છે</td></tr>
+</table>
+<p><b>Still short against cleared</b> એ જ વહેંચણી છે. <b>How long open ones have waited</b> ખુલ્લી હારને noticeથી આજ સુધી ગણે છે. <b>Days to clear</b> ફક્ત સાફ થયેલી હારનો સમય છે. Month by monthમાં આવેલી એ notice મહિનાની હાર છે, અને cleared કે still short એ જ હારની હાલની સ્થિતિ છે. નીચે Customers, Lead hands, Parts અને Programsની પટ્ટી છે. પટ્ટીની લંબાઈ હજુ શોર્ટ હારની સંખ્યા છે.</p>
+
+<h2>Parts</h2>
+<p class="kicker">WHICH PART IS SHORT, AND WHICH ONE TAKES LONGEST</p>
+<p>Parts એ જ શોર્ટેજને પાર્ટ પ્રમાણે જુએ છે. સાથે ખરીદીની ખુલ્લી લાઇન પણ છે. ફિલ્ટર Customer, Program, Lead hand અને Location છે. Location અહીં કંપની કાપે છે.</p>
+<table>
+  <tr><th>કાર્ડ</th><th>શું ગણે છે</th></tr>
+  <tr><td>Parts seen</td><td>આ વિન્ડોમાં કોઈ શોર્ટેજ પર દેખાયેલા પાર્ટ</td></tr>
+  <tr><td>Still short</td><td>હજુ શોર્ટ પાર્ટ. નોંધમાં રાહનો સામાન્ય સમય</td></tr>
+  <tr><td>Cleared shortages</td><td>સાફ થવાના સામાન્ય દિવસો</td></tr>
+  <tr><td>Pieces still short</td><td>હજુ ન મળેલા ટુકડા</td></tr>
+  <tr><td>Open purchase lines</td><td>ખરીદીમાં હજુ ખુલ્લી લાઇન અને ન મળેલા ટુકડા</td></tr>
+  <tr><td>Past promised date</td><td>વચનની તારીખ વીતી ગઈ છે અને લાઇન હજુ ખુલ્લી છે. નોંધમાં વેન્ડરની સંખ્યા</td></tr>
+</table>
+<p><b>Short most often</b> અને <b>Parts short most often</b>માં પટ્ટી ખુલ્લી શોર્ટેજ હાર છે. <b>Slowest to clear</b>માં ઓછામાં ઓછી 3 સાફ થયેલી હાર ધરાવતા પાર્ટના સામાન્ય દિવસો છે. <b>Most pieces still short</b> બાકી જથ્થો છે.</p>
+<div class="note">Open purchase lines પર ઉપરની વિન્ડો લાગતી નથી. એ યાદીમાં જૂની, ક્યારેય બંધ ન થયેલી ખરીદી પણ રહે છે. વિન્ડો ફક્ત શોર્ટેજ પર લાગે છે.</div>
+
+<h2>RMA</h2>
+<p class="kicker">WHAT COMES BACK, AND WHY</p>
+<p>RMA પાછું ફરેલું માલ છે. ડેટા RMA લોગ છે. પાનું બધા વર્ષ પર ખુલે છે. ફિલ્ટર Customer અને Defect છે. મળ્યાની તારીખ 2015 કે પછીની હોય તો પાર્ટ મળ્યા ગણાય છે.</p>
+<table>
+  <tr><th>કાર્ડ</th><th>શું ગણે છે</th></tr>
+  <tr><td>RMAs</td><td>આ વિન્ડોમાં નોંધાયેલી રિટર્ન</td></tr>
+  <tr><td>Parts received</td><td>મળ્યાની તારીખ છે. નોંધમાં મળવાનો સામાન્ય સમય</td></tr>
+  <tr><td>No receive date</td><td>મળ્યાની તારીખ ખાલી છે અથવા વાસ્તવિક નથી</td></tr>
+  <tr><td>Named defect</td><td>None સિવાયનો ખામી કોડ છે</td></tr>
+  <tr><td>Coded None</td><td>ખામીનું નામ અપાયું નથી</td></tr>
+  <tr><td>Repair, Warranty, Accommodation</td><td>રિટર્ન કેવી રીતે પતાવાઈ. નોંધમાં ટુકડા. એક RMA એક વાર ગણાય છે, સૌથી મોટા જથ્થા પ્રમાણે</td></tr>
+</table>
+<p><b>Received against still open</b> મળ્યા અને તારીખ વગરની રિટર્ન છે. <b>How the return was handled</b> Repair, Warranty, Accommodation અને Unclassified છે. <b>Days until parts came back</b> RMA તારીખથી મળ્યાની તારીખ સુધીના દિવસો છે. નીચે Customers, Named defects અને Customer parts છે. Named defectsમાં None કાઢી નાખ્યું છે, જેથી ખરા કોડ સરખાય.</p>
+
+<h2>Design</h2>
+<p class="kicker">HOW FAST A PART NUMBER IS ISSUED</p>
+<p>Design બે કામ જુએ છે: નવો પાર્ટ નંબર માગવો, અને માસ્ટર લિસ્ટનું ફીલ્ડ બદલવાની વિનંતી. ફિલ્ટર Requester, Customer, Project અને Changed field છે.</p>
+<table>
+  <tr><th>કાર્ડ</th><th>શું ગણે છે</th></tr>
+  <tr><td>Requests</td><td>પાર્ટ નંબરની વિનંતી. નોંધમાં નંબર મળવાનો સામાન્ય સમય</td></tr>
+  <tr><td>Still waiting</td><td>નંબર હજુ અપાયો નથી</td></tr>
+  <tr><td>Issued</td><td>વિનંતીના બધા પાર્ટને નંબર મળી ગયો છે</td></tr>
+  <tr><td>Changes</td><td>ફીલ્ડ બદલવાની વિનંતી. નોંધમાં બંધ થવાનો સામાન્ય સમય</td></tr>
+  <tr><td>Rejected</td><td>ફેરફાર નકારાયો</td></tr>
+  <tr><td>Accepted</td><td>ફેરફાર બંધ થયો</td></tr>
+</table>
+<p><b>Issued against still waiting</b> નંબર મળ્યા અને હજુ રાહ જુએ છે એ છે. <b>Changes accepted or rejected</b> આ વિન્ડોના ફેરફાર છે. <b>Days to issue a number</b> વિનંતીથી છેલ્લા પાર્ટ નંબર સુધીના દિવસો છે. <b>Days to close a change</b> ફેરફાર બંધ થવાના દિવસો છે. Month by monthમાં Asked એ વિનંતીનો મહિનો છે. નીચે Requesters, Customers અને Changed fields છે.</p>
+
+<h2>Purchasing</h2>
+<p class="kicker">WHICH ORDERS ARE STILL SHORT</p>
+<p>આ પાનું ખરીદીની <b>લાઇન</b> છે, આખો PO નહીં. ડેટા Mongoની purchase list છે. શીટ ત્રણ છે: Canada, USA અને France. લાઇન શોર્ટ છે જ્યારે મળેલો જથ્થો મંગાયેલા જથ્થાથી ઓછો હોય. ફિલ્ટર Sheet, Buyer અને Vendor છે. પાનું છેલ્લા 24 મહિના પર ખુલે છે.</p>
+<table>
+  <tr><th>કાર્ડ</th><th>શું ગણે છે</th></tr>
+  <tr><td>Lines</td><td>આ વિન્ડોની લાઇન, અને મંગાયેલા ટુકડા</td></tr>
+  <tr><td>Still short</td><td>હજુ ઓછું મળ્યું છે, અને બાકી ટુકડા</td></tr>
+  <tr><td>Filled</td><td>મળેલો જથ્થો ઓર્ડર જેટલો કે વધુ છે</td></tr>
+  <tr><td>Past delivery</td><td>હજુ શોર્ટ છે અને ડિલિવરી તારીખ વીતી ગઈ છે</td></tr>
+  <tr><td>Vendors</td><td>આ વિન્ડોના અલગ વેન્ડર. આ કાર્ડ યાદી ખોલતું નથી</td></tr>
+  <tr><td>Buyers</td><td>આ વિન્ડોના અલગ ખરીદદાર. આ કાર્ડ યાદી ખોલતું નથી</td></tr>
+</table>
+<p><b>Filled against still short</b> એ જ વહેંચણી છે. <b>Sheets</b> લાઇનને Canada, USA અને Franceમાં વહેંચે છે. Month by monthમાં Ordered એ લાઇન મુકાયાનો મહિનો છે. ઉપરની હાર આખી ફાઇલની છે, 2022થી. એમાં 24 મહિના પહેલાં મુકાયેલી અને હજુ ખુલ્લી લાઇન પણ ગણાય છે, એટલે Still short કાર્ડ કરતાં મોટો હોઈ શકે.</p>
+<p><b>Open by vendor</b>માં પટ્ટી ખુલ્લી લાઇન છે અને નોંધ બાકી ટુકડા છે. <b>Buyers</b>માં પટ્ટી આ વિન્ડોમાં મુકાયેલી લાઇન છે અને નોંધ એમાંથી હજુ શોર્ટ લાઇન છે. <b>Open items</b> હજુ શોર્ટ પાર્ટ છે.</p>
+<div class="note">આ પાનું ભારતની TDGIN Noidaની Zoho ખરીદી નથી. એ અલગ ફાઇલ છે, Vendor Purchase Orders, અને અહીં ડેશબોર્ડ નથી.</div>
+
+<h2>Sales</h2>
+<p class="kicker">WHAT IS STILL OPEN ON THE ORDER BOOK</p>
+<p>Sales ઓર્ડર બુક છે. ડેટા Mongoની sales orders છે. પાનું <b>All orders</b> પર ખુલે છે: 27 ફેબ્રુઆરી 2008થી છેલ્લી ઓર્ડર સુધીની બધી ઓર્ડર. ફિલ્ટર Customer, Project અને Currency છે.</p>
+<table>
+  <tr><th>કાર્ડ</th><th>શું ગણે છે</th></tr>
+  <tr><td>Orders</td><td>આ વિન્ડોમાં બુક થયેલી ઓર્ડર. નોંધમાં કુલ બુક થયેલી રકમ</td></tr>
+  <tr><td>Open</td><td>સ્ટેટસ Open છે. નોંધમાં હજુ ઇન્વૉઇસ થવાની રકમ</td></tr>
+  <tr><td>Closed</td><td>સ્ટેટસ Open નથી</td></tr>
+  <tr><td>Past promise</td><td>Open છે અને ODD આજ કરતાં પહેલાંની છે</td></tr>
+  <tr><td>Customers</td><td>અલગ ગ્રાહકો. આ કાર્ડ યાદી ખોલતું નથી</td></tr>
+</table>
+<p>રકમ US Dollar, Canadian Dollar અને Euroમાં સંગ્રહિત છે. એ એકબીજામાં ફેરવાતી નથી. ફાઇલમાં જે આંકડો છે એ જ સરવાળે થાય છે.</p>
+<p><b>Open against closed</b> ખુલ્લી અને બંધ ઓર્ડર છે. Month by monthમાં Booked એ બુકિંગનો મહિનો છે. Closed અને Open એ જ ઓર્ડરની હાલની સ્થિતિ છે. ઉપરની All orders હાર બધા વર્ષની છે. <b>Open customers</b>માં પટ્ટી ખુલ્લી ઓર્ડર છે અને નોંધ બાકી ઇન્વૉઇસ છે. <b>Open projects</b> ખુલ્લી ઓર્ડરનો પ્રોજેક્ટ છે.</p>
+
+<h2>Inventory</h2>
+<p class="kicker">WHAT CANADA HAS ON HAND</p>
+<p>Inventory હાલનો સ્ટોક છે. મહિના કે વર્ષની વિન્ડો નથી, કારણ કે આ એક વખતનો સ્નેપશોટ છે. ડેટા Mongoની inventory ફાઇલ છે. ઉપર <b>File</b> ફિલ્ટર છે: Canada, USA, અથવા All. શરૂઆતમાં Canada પસંદ છે. Categoryથી પણ કાપી શકાય છે.</p>
+<table>
+  <tr><th>કાર્ડ</th><th>શું ગણે છે</th></tr>
+  <tr><td>Parts</td><td>પસંદ કરેલી ફાઇલની પાર્ટ હાર</td></tr>
+  <tr><td>In stock</td><td>જથ્થો શૂન્યથી વધુ છે. નોંધમાં ટુકડા</td></tr>
+  <tr><td>Nothing on hand</td><td>જથ્થો શૂન્ય છે</td></tr>
+  <tr><td>On-hand value</td><td>હાથ પરનો જથ્થો × ફાઇલનો એકમ ભાવ. આ કાર્ડ યાદી ખોલતું નથી</td></tr>
+  <tr><td>Locations</td><td>જ્યાં સ્ટોક પડ્યો છે એ જગ્યાઓ. આ કાર્ડ યાદી ખોલતું નથી</td></tr>
+</table>
+<p><b>In stock against empty</b> સ્ટોકવાળા અને ખાલી પાર્ટ છે. <b>Locations</b>માં પટ્ટી ટુકડા છે. જગ્યા ખાલી હોય તો નામ (none) દેખાય છે. <b>Highest quantities</b> સૌથી વધુ ટુકડા ધરાવતા પાર્ટ છે. <b>Categories</b> શ્રેણી પ્રમાણે પાર્ટની સંખ્યા છે.</p>
+<div class="note">Canada ફાઇલમાં જથ્થો, જગ્યા અને ભાવ છે. USA ફાઇલની હારમાં પાર્ટ નંબર, જગ્યા અને જથ્થો ખાલી છે. એ ફાઇલમાં જે સંગ્રહિત છે એ શ્રેણી છે, એટલે USA પસંદ કરતાં In stock શૂન્ય રહે છે અને Categories ભરાય છે. All બંને ભેગા કરે છે. USAની હાર પાર્ટની ગણતરીમાં ઉમેરાય છે, ટુકડામાં નહીં. આ MPFના pick list નથી.</div>
+
+<h2>MPF</h2>
+<p class="kicker">FROM THE REQUEST LOG TO A PICKED LIST</p>
+<p>MPF એ pick list છે જેની સ્થિતિ 1 છે. પહેલા વિનંતી લોગમાં રાહ જુએ છે, પછી એડમિન મંજૂર કે નકારે છે, પછી વેરહાઉસ પિક કરે છે. ફિલ્ટર Asked by અને Program છે. પાનું છેલ્લા 24 મહિના પર ખુલે છે.</p>
+<table>
+  <tr><th>કાર્ડ</th><th>શું ગણે છે</th></tr>
+  <tr><td>Requests</td><td>આ વિન્ડોની MPF વિનંતી, અને શીટની હાર</td></tr>
+  <tr><td>Pending</td><td>હજુ વિનંતી લોગમાં છે</td></tr>
+  <tr><td>Approved</td><td>એડમિને મંજૂર કરી. નોંધમાં મંજૂર થવાનો સામાન્ય સમય</td></tr>
+  <tr><td>Rejected</td><td>વિનંતી લોગમાં નકારાઈ</td></tr>
+  <tr><td>Picked</td><td>વેરહાઉસે પિક લિસ્ટ સ્વીકારી. નોંધમાં મંજૂર છે પણ હજુ પિક નથી</td></tr>
+  <tr><td>Still short</td><td>ખુલ્લી MPF backorder હાર. નોંધમાં ન મળેલા ટુકડા. આ SOPની backorder નથી</td></tr>
+  <tr><td>Asked by</td><td>અલગ માગનારા. આ વિનંતીની સંખ્યા નથી, અને આ કાર્ડ યાદી ખોલતું નથી</td></tr>
+</table>
+<h3>Created till today અને Approved by</h3>
+<p><b>Created till today</b> વિન્ડોને અવગણે છે. એ આજ સુધી બનેલી બધી MPF છે, અને એ જ જૂથમાંથી Approved અને Rejected. ત્રણેય પર ક્લિક કરતાં યાદી ખુલે છે.</p>
+<p><b>Approved by</b> કોણે મંજૂર કરી એ છે. નામ યાદીમાં લખેલું નથી. મંજૂરી વખતે જે નામ સાચવાયું હોય એ અહીં આવે છે. કોઈ નવી વ્યક્તિ મંજૂર કરે અને એનું નામ સાચવાય, તો એ નામ પણ અહીં આવશે. નામ ખાલી હોય તો <b>Not recorded</b>માં જાય છે. નકારવાની ક્રિયા નામ સાચવતી નથી, એટલે Rejected ફક્ત કુલ સંખ્યા છે.</p>
+<p><b>MPF pending, approved, and rejected</b> ફક્ત MPF વિનંતીનું ચાર્ટ છે. Rejected શૂન્ય હોય તો પણ યાદીમાં દેખાય છે.</p>
+<h3>Inventory pick lists</h3>
+<p>આ MPF નીચેનો અલગ ભાગ છે. અહીં સ્થિતિ 0વાળી pick list છે. Pending, Accepted અને Rejected આ લિસ્ટની પોતાની સ્થિતિ છે. મંજૂર થયેલી MPF આ ગણતરીમાં ભેળવાતી નથી. એ ઉપરના MPF કાર્ડમાં રહે છે.</p>
+<p>Month by monthમાં Asked એ વિનંતીનો મહિનો છે. Approved or rejected અને Pending એ જ વિનંતીની હાલની સ્થિતિ છે. બધા વર્ષની ઉપરની પટ્ટી અહીં નથી, કારણ કે એ આંકડા કાર્ડમાં છે. પસંદ કરેલા વર્ષની ત્રણ સંખ્યા અને મહિના રહે છે. નીચે Who asked, Programs, Fixtures અને Parts still short છે.</p>
+
+<h2>યાદી અને પાછા આવવું</h2>
+<p>કોઈ પણ સંખ્યા પર ક્લિક કરો તો એ જૂથની હાર ખુલે છે. યાદીમાં શોધ, સૉર્ટ અને પાનાં છે. SOP, RMA અને Designમાં હાર પર ક્લિક કરતાં એક રેકોર્ડની વિગત પણ ખુલે છે. Back ફરી પાનાં પર લાવે છે.</p>
+<p class="muted">આંકડા ડેટા સાથે બદલાય છે. આ ફાઇલ સંખ્યાનો અર્થ સમજાવે છે, આજની જીવંત ગણતરી નથી.</p>
+
+</body>
+</html>

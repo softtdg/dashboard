@@ -13,6 +13,7 @@ function filters(req) {
     customer: req.query.customer || '',
     project: req.query.project || '',
     requester: req.query.requester || '',
+    approver: req.query.approver || '',
     field: req.query.field || '',
     vendor: req.query.vendor || '',
     buyer: req.query.buyer || '',

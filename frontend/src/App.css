@@ -321,6 +321,39 @@ button.kpi:hover {
   border-color: #8aa0b8;
 }
 
+button.kpi.stat {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 92px;
+  grid-template-areas:
+    "ico label spark"
+    "ico value spark"
+    "ico note spark";
+  align-items: center;
+  column-gap: 10px;
+}
+button.kpi.stat .kpi-ico { grid-area: ico; align-self: start; margin-top: 2px; }
+button.kpi.stat p { grid-area: label; margin: 0; }
+button.kpi.stat strong { grid-area: value; margin: 2px 0; }
+button.kpi.stat > span:last-of-type { grid-area: note; }
+button.kpi.stat .spark { grid-area: spark; width: 92px; height: 40px; margin: 0; }
+
+.kpi .kpi-ico {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #fff;
+}
+.kpi-ico.blue { background: #3b82f6; }
+.kpi-ico.amber { background: #f59e0b; }
+.kpi-ico.green { background: #22c55e; }
+.kpi-ico.pink { background: #ec4899; }
+.kpi-ico.violet { background: #8b5cf6; }
+.kpi-ico.teal { background: #14b8a6; }
+
+.spark { width: 100%; height: 28px; margin: 2px 0 4px; display: block; }
+
 .grid {
   grid-template-columns: 1.2fr 1fr;
 }
@@ -783,6 +816,12 @@ p.late {
 .all-total button.tone-open {
   border-top-color: var(--warn);
 }
+.all-total button.tone-bad {
+  border-top-color: var(--bad);
+}
+.mpf-book .all-total {
+  margin-top: 12px;
+}
 .all-total span {
   display: block;
   color: var(--muted);
@@ -922,7 +961,8 @@ p.late {
 .all-total button.tone-ok strong {
   color: var(--ok);
 }
-.kpi.tone-bad strong {
+.kpi.tone-bad strong,
+.all-total button.tone-bad strong {
   color: var(--bad);
 }
 .kpi.tone-info strong {

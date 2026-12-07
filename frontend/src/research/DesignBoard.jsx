@@ -242,7 +242,7 @@ export function LineFetch({ path, query, months, filters, onBack, columns, place
     const controller = new AbortController()
     const params = new URLSearchParams({ months: months || '0', view: query.view || '', page: String(page), pageSize: '40' })
     const merged = { ...filters, ...query }
-    ;['customer', 'project', 'requester', 'field', 'vendor', 'buyer', 'sheet', 'item', 'currency', 'location', 'category', 'part', 'region'].forEach((key) => {
+    ;['customer', 'project', 'requester', 'approver', 'field', 'vendor', 'buyer', 'sheet', 'item', 'currency', 'location', 'category', 'part', 'region'].forEach((key) => {
       if (merged[key]) params.set(key, merged[key])
     })
     if (query.entryMonth) params.set('entryMonth', query.entryMonth)

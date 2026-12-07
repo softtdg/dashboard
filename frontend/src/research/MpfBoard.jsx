@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ChartNoAxesColumnIncreasing, CircleCheck, CircleX, ClipboardList, Hourglass, Package, PackageCheck, UsersRound } from 'lucide-react'
+import { ChartNoAxesColumnIncreasing, CircleCheck, CircleX, ClipboardList, Hourglass, Package, PackageCheck, UserRound, UsersRound } from 'lucide-react'
 import { Donut } from '../sop/Charts'
 import { SparkKpi, spark } from '../sop/SparkKpi'
 import { num } from '../sop/views'
@@ -42,7 +42,7 @@ export default function MpfBoard() {
         onBack={() => setList(null)}
         columns={list.view?.startsWith('inv')
           ? [['mpf', 'Pick list'], ['sop', 'SOP'], ['fixture', 'Fixture'], ['requester', 'Asked by'], ['log', 'Status'], ['pick', 'Picker'], ['asked', 'Asked'], ['lines', 'Lines'], ['shortQty', 'Short']]
-          : [['mpf', 'MPF'], ['sop', 'SOP'], ['fixture', 'Fixture'], ['requester', 'Asked by'], ['log', 'Request'], ['pick', 'Pick'], ['asked', 'Asked'], ['lines', 'Lines'], ['shortQty', 'Short']]}
+          : [['mpf', 'MPF'], ['sop', 'SOP'], ['fixture', 'Fixture'], ['requester', 'Asked by'], ['approver', 'Approved by'], ['log', 'Request'], ['pick', 'Pick'], ['asked', 'Asked'], ['lines', 'Lines'], ['shortQty', 'Short']]}
         placeholder="MPF, SOP, fixture, requester"
         render={(row) => (
           <tr key={row.id}>
@@ -50,6 +50,7 @@ export default function MpfBoard() {
             <td>{row.sop || '—'}</td>
             <td>{row.fixture}<div className="clip muted">{row.description}</div></td>
             <td>{row.requester}</td>
+            {!list.view?.startsWith('inv') && <td>{row.approver || '—'}</td>}
             <td className={row.waiting ? 'late' : ''}>{row.log}</td>
             <td>{row.pick}</td>
             <td>{row.asked}</td>
@@ -88,6 +89,31 @@ export default function MpfBoard() {
             <SparkKpi label="Picked" value={data.kpis.picked} note={`${num(data.kpis.toPick)} approved and not picked yet`} icon={PackageCheck} swatch="teal" color="#2a6f7a" spark={spark(data.trends, 'picked')} onClick={() => setList({ view: 'picked', title: 'Picked lists' })} />
             <SparkKpi label="Still short" value={data.kpis.shortLines} note={`MPF backorder, ${num(data.kpis.shortQty)} pieces not received`} tone="tone-bad" icon={Package} swatch="pink" color="#b42318" spark={spark(data.shortTrends, 'short')} onClick={() => setList({ view: 'short', title: 'MPF backorder still short' })} />
             <SparkKpi label="Asked by" value={data.kpis.requesters} note="People who requested an MPF" icon={UsersRound} swatch="violet" color="#5c4d7a" spark={spark(data.trends, 'requesters')} />
+          </section>
+          <section className="grid mpf-book">
+            <article className="panel">
+              <h2 className="with-ico"><ClipboardList size={18} /> Created till today</h2>
+              <p className="muted">Every MPF requested up to today. Pending, approved, and rejected are that whole group.</p>
+              <div className="all-total">
+                <button type="button" onClick={() => setList({ view: 'allRequests', title: 'Created till today' })}>
+                  <span>Created</span>
+                  <strong>{num(data.created.total)}</strong>
+                </button>
+                <button type="button" className="tone-ok" onClick={() => setList({ view: 'allApproved', title: 'Approved till today' })}>
+                  <span>Approved</span>
+                  <strong>{num(data.created.approved)}</strong>
+                </button>
+                <button type="button" className="tone-bad" onClick={() => setList({ view: 'allRejected', title: 'Rejected till today' })}>
+                  <span>Rejected</span>
+                  <strong>{num(data.created.rejected)}</strong>
+                </button>
+              </div>
+            </article>
+            <article className="panel">
+              <h2 className="with-ico"><UserRound size={18} /> Approved by</h2>
+              <p className="muted">Who accepted the request. Not recorded means the approval did not store a name. Rejected is {num(data.created.rejected)} in total.</p>
+              <Meter rows={data.approvers.map((row) => ({ key: row.name, label: row.name, amount: row.count, figure: num(row.count), note: 'approved' }))} onPick={(row) => setList({ view: 'allApprovedBy', approver: row.label, title: `Approved by ${row.label}` })} />
+            </article>
           </section>
           <article className="panel">
             <h2 className="with-ico"><ChartNoAxesColumnIncreasing size={18} /> MPF pending, approved, and rejected</h2>

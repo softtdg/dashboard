@@ -111,7 +111,7 @@ async function loadRows() {
         requester: text(doc.MPFRequestedBy) || '(none)',
         picker: text(doc.picker),
         createdBy: text(doc.createdBy),
-        acceptedBy: text(doc.acceptedBy),
+        approver: text(doc.acceptedBy),
         partType: text(doc.partType) || '(none)',
         asked: iso(asked),
         approvedOn: iso(approvedAt),
@@ -197,6 +197,17 @@ async function loadRows() {
   return loading;
 }
 
+function approversOf(rows) {
+  const map = new Map();
+  rows.forEach((row) => {
+    const name = row.approver || 'Not recorded';
+    const group = map.get(name) || { name, count: 0 };
+    group.count += 1;
+    map.set(name, group);
+  });
+  return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
 function scoped(rows, filters, cutoff) {
   return rows.filter((row) => {
     if (filters.requester && row.requester !== filters.requester) return false;
@@ -226,6 +237,9 @@ async function getMpfDashboard(filters) {
   const backs = scopedBack(loaded.backRows, filters, cutoff);
   const openBack = backs.filter((row) => row.short);
   const shortQty = openBack.reduce((sum, row) => sum + row.shortQty, 0);
+  const bookApproved = history.filter((row) => row.approved);
+  const bookRejected = history.filter((row) => row.rejected);
+  const approvers = approversOf(bookApproved);
   const dates = history.map((row) => row.asked).sort();
   const wait = median(approved.map((row) => row.approveDays));
   const top = topCount(rows, 'requester', 1);
@@ -275,6 +289,13 @@ async function getMpfDashboard(filters) {
       completed: history.filter((row) => !row.waiting).length,
       remaining: history.filter((row) => row.waiting).length,
     },
+    created: {
+      total: history.length,
+      pending: history.filter((row) => row.waiting).length,
+      approved: bookApproved.length,
+      rejected: bookRejected.length,
+    },
+    approvers,
     requesters: topCount(rows, 'requester', 8),
     programs: topCount(rows, 'program', 8),
     fixtures: topCount(rows, 'fixture', 8),
@@ -295,12 +316,16 @@ async function getMpfDashboard(filters) {
         ? `${countText(usa)} requests were asked by USA Production. Those follow the USA request log; the others follow the Canada log.`
         : 'None of the requests in this window were asked by USA Production.',
       top[0] ? `${top[0].name} asked for the most MPFs: ${countText(top[0].count)}.` : 'No MPF requests in this window.',
+      `Created till today is ${countText(history.length)}: ${countText(bookApproved.length)} approved and ${countText(bookRejected.length)} rejected. ${approvers.filter((row) => row.name !== 'Not recorded').map((row) => `${row.name} approved ${countText(row.count)}`).join(', ') || 'No approval records a name'}.${approvers.some((row) => row.name === 'Not recorded') ? ` ${countText(approvers.find((row) => row.name === 'Not recorded').count)} approved requests do not record who accepted them.` : ''}`,
       `A pick list with mpfStatus 0 is inventory, not an MPF. Its status is pending, accepted, or rejected. ${countText(inventory.filter((row) => row.waiting).length)} are pending, ${countText(inventory.filter((row) => row.approved).length)} are accepted, and ${countText(inventory.filter((row) => row.rejected).length)} are rejected. An approved MPF also shows on that inventory overview once it is ready to pick; those stay in the MPF cards.`,
     ],
   };
 }
 
 function matches(row, filters, cutoff) {
+  if (filters.approver === 'Not recorded') {
+    if (row.approver) return false;
+  } else if (filters.approver && row.approver !== filters.approver) return false;
   if (filters.requester && row.requester !== filters.requester) return false;
   if (filters.project && row.program !== filters.project) return false;
   if (filters.item && row.fixture !== filters.item) return false;
@@ -310,8 +335,8 @@ function matches(row, filters, cutoff) {
   if (view === 'waiting' || view === 'allWaiting' || view === 'monthWaiting') {
     return row.waiting && (view === 'monthWaiting' ? inMonths(row.asked, filters) : true);
   }
-  if (view === 'approved' || view === 'allApproved') return row.approved;
-  if (view === 'rejected') return row.rejected;
+  if (view === 'approved' || view === 'allApproved' || view === 'allApprovedBy') return row.approved;
+  if (view === 'rejected' || view === 'allRejected') return row.rejected;
   if (view === 'picked') return row.picked;
   if (view === 'toPick') return row.toPick;
   if (view === 'monthAsked' || view === 'allRequests') {
@@ -345,7 +370,7 @@ async function listMpfRequests(filters) {
   else rows = loaded.rows.filter((row) => matches(row, filters, cutoff));
   if (needle) {
     rows = rows.filter((row) =>
-      [row.mpf, row.sop, row.fixture, row.requester, row.program, row.shortNote]
+      [row.mpf, row.sop, row.fixture, row.requester, row.approver, row.program, row.shortNote]
         .join(' ')
         .toLowerCase()
         .includes(needle),
