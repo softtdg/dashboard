@@ -17,6 +17,7 @@ import {
 import { Donut, Gauge, Histogram, LineChart, MonthBars, ScatterPlot, StageBars, trendRows } from './Charts'
 import { SparkKpi, spark } from './SparkKpi'
 import { days, num } from './views'
+import { Findings } from '../mark'
 import { Meter, TimeCompare } from '../supply/Meter'
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -29,18 +30,18 @@ const PERIODS = [
 ]
 
 const ICONS = {
-  tracked: [FileText, 'blue', '#60a5fa'],
-  completed: [CircleCheck, 'green', '#34d399'],
-  open: [Hourglass, 'amber', '#fbbf24'],
-  overdue: [CalendarDays, 'pink', '#fb7185'],
-  stuckProduction: [Factory, 'amber', '#fbbf24'],
-  stuckQa: [ShieldAlert, 'violet', '#c4b5fd'],
-  waitingProduction: [Clock, 'teal', '#5eead4'],
-  late: [CalendarClock, 'pink', '#fb7185'],
-  rework: [RefreshCcw, 'violet', '#c4b5fd'],
-  backorder: [Package, 'green', '#34d399'],
-  notifyPurchasing: [ShoppingCart, 'blue', '#7dd3fc'],
-  notifyDesign: [Pencil, 'violet', '#c4b5fd'],
+  tracked: [FileText, 'blue', '#2f6fad'],
+  completed: [CircleCheck, 'green', '#2e7d4f'],
+  open: [Hourglass, 'amber', '#b7791f'],
+  overdue: [CalendarDays, 'pink', '#b42318'],
+  stuckProduction: [Factory, 'amber', '#b7791f'],
+  stuckQa: [ShieldAlert, 'violet', '#5c4d7a'],
+  waitingProduction: [Clock, 'teal', '#2a6f7a'],
+  late: [CalendarClock, 'pink', '#b42318'],
+  rework: [RefreshCcw, 'violet', '#5c4d7a'],
+  backorder: [Package, 'green', '#2e7d4f'],
+  notifyPurchasing: [ShoppingCart, 'blue', '#3d7ea6'],
+  notifyDesign: [Pencil, 'violet', '#5c4d7a'],
 }
 
 const CARDS = [
@@ -108,9 +109,7 @@ export default function Overview({
             {loading && <span className="muted">Updating…</span>}
           </section>
 
-          <section className="findings">
-            {data.findings.map((finding) => <p key={finding}>{finding}</p>)}
-          </section>
+          <Findings items={data.findings} />
 
           <section className="kpis">
             {CARDS.map(([view, label, field, note, tone]) => {
@@ -139,8 +138,8 @@ export default function Overview({
               <Donut
                 caption="SOPs"
                 slices={[
-                  { label: 'Completed', value: data.kpis.completed, color: '#3ee0c0', view: 'completed' },
-                  { label: 'Open now', value: data.kpis.open, color: '#7dd3fc', view: 'open' },
+                  { label: 'Completed', value: data.kpis.completed, color: '#2e7d4f', view: 'completed' },
+                  { label: 'Open now', value: data.kpis.open, color: '#3d7ea6', view: 'open' },
                 ]}
                 onPick={(slice) => onOpenList({ view: slice.view, title: slice.label })}
               />
@@ -187,9 +186,9 @@ export default function Overview({
               <LineChart
                 rows={trendRows(data.monthly, months)}
                 series={[
-                  { key: 'arrived', color: '#7dd3fc' },
-                  { key: 'completed', color: '#3ee0c0' },
-                  { key: 'remaining', color: '#f0a05a' },
+                  { key: 'arrived', color: '#3d7ea6' },
+                  { key: 'completed', color: '#2e7d4f' },
+                  { key: 'remaining', color: '#b7791f' },
                 ]}
                 onPick={(row) => onOpenList({ view: 'monthArrived', title: row.month, entryMonth: row.month, entryMonths: '' })}
               />

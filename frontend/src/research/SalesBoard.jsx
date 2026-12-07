@@ -85,18 +85,18 @@ export default function SalesBoard() {
           </section>
           <Findings items={data.findings} />
           <section className="kpis">
-            <SparkKpi label="Orders" value={data.kpis.orders} note={`${num(data.kpis.booked)} booked`} icon={FileText} swatch="blue" color="#60a5fa" spark={spark(data.trends, 'orders')} onClick={() => setList({ view: 'orders', title: 'Sales orders' })} />
-            <SparkKpi label="Open" value={data.kpis.open} note={`${num(data.kpis.balance)} still to invoice`} tone="tone-open" icon={Hourglass} swatch="amber" color="#fbbf24" spark={spark(data.trends, 'open')} onClick={() => setList({ view: 'open', title: 'Open orders' })} />
-            <SparkKpi label="Closed" value={data.kpis.closed} note="Nothing left to invoice" tone="tone-ok" icon={CircleCheck} swatch="green" color="#34d399" spark={spark(data.trends, 'closed')} onClick={() => setList({ view: 'closed', title: 'Closed orders' })} />
-            <SparkKpi label="Past promise" value={data.kpis.late} note="Open and the promised date has passed" tone="tone-bad" icon={CalendarDays} swatch="pink" color="#fb7185" spark={spark(data.trends, 'late')} onClick={() => setList({ view: 'late', title: 'Past promise' })} />
-            <SparkKpi label="Customers" value={data.kpis.customers} note="In this window" icon={UsersRound} swatch="violet" color="#c4b5fd" spark={spark(data.trends, 'customers')} />
+            <SparkKpi label="Orders" value={data.kpis.orders} note={`${num(data.kpis.booked)} booked`} icon={FileText} swatch="blue" color="#2f6fad" spark={spark(data.trends, 'orders')} onClick={() => setList({ view: 'orders', title: 'Sales orders' })} />
+            <SparkKpi label="Open" value={data.kpis.open} note={`${num(data.kpis.balance)} still to invoice`} tone="tone-open" icon={Hourglass} swatch="amber" color="#b7791f" spark={spark(data.trends, 'open')} onClick={() => setList({ view: 'open', title: 'Open orders' })} />
+            <SparkKpi label="Closed" value={data.kpis.closed} note="Nothing left to invoice" tone="tone-ok" icon={CircleCheck} swatch="green" color="#2e7d4f" spark={spark(data.trends, 'closed')} onClick={() => setList({ view: 'closed', title: 'Closed orders' })} />
+            <SparkKpi label="Past promise" value={data.kpis.late} note="Open and the promised date has passed" tone="tone-bad" icon={CalendarDays} swatch="pink" color="#b42318" spark={spark(data.trends, 'late')} onClick={() => setList({ view: 'late', title: 'Past promise' })} />
+            <SparkKpi label="Customers" value={data.kpis.customers} note="In this window" icon={UsersRound} swatch="violet" color="#5c4d7a" spark={spark(data.trends, 'customers')} />
           </section>
           <article className="panel">
             <h2 className="with-ico"><ChartNoAxesColumnIncreasing size={18} /> Open against closed</h2>
             <p className="muted">Open means the order still has a balance.</p>
             <Donut caption="orders" slices={[
-              { label: 'Open', value: data.kpis.open, color: '#f0a05a', view: 'open' },
-              { label: 'Closed', value: data.kpis.closed, color: '#3ee0c0', view: 'closed' },
+              { label: 'Open', value: data.kpis.open, color: '#b7791f', view: 'open' },
+              { label: 'Closed', value: data.kpis.closed, color: '#2e7d4f', view: 'closed' },
             ]} onPick={(slice) => setList({ view: slice.view, title: slice.label })} />
           </article>
           <MonthPanel

@@ -10,7 +10,7 @@ function ticks(max, count) {
   return Array.from({ length: count + 1 }, (_, index) => Math.round((max * index) / count))
 }
 
-const RING = ['#3ee0c0', '#f0a05a', '#a78bfa', '#7dd3fc', '#fb7185', '#fde68a', '#94a3b8']
+const RING = ['#2e7d4f', '#b7791f', '#5c4d7a', '#2f6fad', '#b42318', '#8a7340', '#5c6b7a']
 
 export function Donut({ slices, center, caption = 'total', onPick, keepZero = false }) {
   const drawn = slices.filter((slice) => slice.value > 0)
@@ -235,7 +235,7 @@ export function trendRows(monthly, months) {
   return count ? sorted.slice(-count) : sorted
 }
 
-export function Sparkline({ values, color = '#f0a05a' }) {
+export function Sparkline({ values, color = '#2f6fad' }) {
   if (!values?.length) return null
   const width = 120
   const height = 28
@@ -306,7 +306,7 @@ export function LineChart({ rows, series, onPick }) {
 export function Gauge({ value, note, onPick }) {
   const pct = value == null ? 0 : Math.max(0, Math.min(100, value))
   const arc = Math.PI * 76
-  const color = pct >= 70 ? '#3ee0c0' : pct >= 40 ? '#f0a05a' : '#fb7185'
+  const color = pct >= 70 ? '#2e7d4f' : pct >= 40 ? '#b7791f' : '#b42318'
   return (
     <button type="button" className="gauge" onClick={onPick}>
       <svg viewBox="0 0 200 118" role="img">

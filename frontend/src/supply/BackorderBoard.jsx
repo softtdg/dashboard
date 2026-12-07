@@ -11,6 +11,7 @@ import {
 import { Donut, Histogram, MonthBars, OpenStageBars } from '../sop/Charts'
 import { SparkKpi, spark } from '../sop/SparkKpi'
 import { days, num } from '../sop/views'
+import { Findings } from '../mark'
 import { Meter, TimeCompare } from './Meter'
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -22,10 +23,10 @@ const PERIODS = [
 ]
 
 const CARDS = [
-  ['lines', 'Backorder lines', 'total', 'In this window', '', FileText, 'blue', '#60a5fa', 'total'],
-  ['open', 'Still short', 'open', null, 'tone-open', Hourglass, 'amber', '#fbbf24', 'open'],
-  ['closed', 'Cleared', 'closed', null, 'tone-ok', CircleCheck, 'green', '#34d399', 'closed'],
-  ['stuck', 'Open over 30 days', 'stuck', 'Still waiting', 'tone-bad', CalendarClock, 'pink', '#fb7185', 'stuck'],
+  ['lines', 'Backorder lines', 'total', 'In this window', '', FileText, 'blue', '#2f6fad', 'total'],
+  ['open', 'Still short', 'open', null, 'tone-open', Hourglass, 'amber', '#b7791f', 'open'],
+  ['closed', 'Cleared', 'closed', null, 'tone-ok', CircleCheck, 'green', '#2e7d4f', 'closed'],
+  ['stuck', 'Open over 30 days', 'stuck', 'Still waiting', 'tone-bad', CalendarClock, 'pink', '#b42318', 'stuck'],
 ]
 
 export default function BackorderBoard({ data, error, loading, months, filters, onMonths, onFilters, onOpenList }) {
@@ -50,9 +51,7 @@ export default function BackorderBoard({ data, error, loading, months, filters, 
       {data && (
         <>
           <FilterBar data={data} filters={filters} onFilters={onFilters} loading={loading} />
-          <section className="findings">
-            {data.findings.map((finding) => <p key={finding}>{finding}</p>)}
-          </section>
+          <Findings items={data.findings} />
           <section className="kpis">
             {CARDS.map(([view, label, field, note, tone, Icon, swatch, color, key]) => (
               <SparkKpi
@@ -72,8 +71,8 @@ export default function BackorderBoard({ data, error, loading, months, filters, 
                 onClick={() => onOpenList({ view, title: label })}
               />
             ))}
-            <SparkKpi label="Parts still short" value={data.kpis.partsOpen} note={`${num(data.kpis.qtyShort)} pieces`} tone="tone-info" icon={Package} swatch="violet" color="#c4b5fd" spark={spark(data.trends, 'partsOpen')} onClick={() => onOpenList({ view: 'open', title: 'Parts still short' })} />
-            <SparkKpi label="SOPs with a shortage" value={data.kpis.sopsOpen} note="Open backorder on the SOP" tone="tone-open" icon={Boxes} swatch="teal" color="#5eead4" spark={spark(data.trends, 'sopsOpen')} onClick={() => onOpenList({ view: 'open', title: 'SOPs with a shortage' })} />
+            <SparkKpi label="Parts still short" value={data.kpis.partsOpen} note={`${num(data.kpis.qtyShort)} pieces`} tone="tone-info" icon={Package} swatch="violet" color="#5c4d7a" spark={spark(data.trends, 'partsOpen')} onClick={() => onOpenList({ view: 'open', title: 'Parts still short' })} />
+            <SparkKpi label="SOPs with a shortage" value={data.kpis.sopsOpen} note="Open backorder on the SOP" tone="tone-open" icon={Boxes} swatch="teal" color="#2a6f7a" spark={spark(data.trends, 'sopsOpen')} onClick={() => onOpenList({ view: 'open', title: 'SOPs with a shortage' })} />
           </section>
 
           <section className="rings">
@@ -83,8 +82,8 @@ export default function BackorderBoard({ data, error, loading, months, filters, 
               <Donut
                 caption="lines"
                 slices={[
-                  { label: 'Still short', value: data.kpis.open, color: '#f0a05a', view: 'open' },
-                  { label: 'Cleared', value: data.kpis.closed, color: '#3ee0c0', view: 'closed' },
+                  { label: 'Still short', value: data.kpis.open, color: '#b7791f', view: 'open' },
+                  { label: 'Cleared', value: data.kpis.closed, color: '#2e7d4f', view: 'closed' },
                 ]}
                 onPick={(slice) => onOpenList({ view: slice.view, title: slice.label })}
               />

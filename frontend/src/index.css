@@ -1,12 +1,12 @@
 :root {
-  color: #e8eef4;
-  background: #0b1016;
+  color: #1c2430;
+  background: #eef1f4;
   font-family: "Segoe UI", sans-serif;
   line-height: 1.4;
 }
 
 * { box-sizing: border-box; }
 
-body { margin: 0; background: #0b1016; }
+body { margin: 0; background: #eef1f4; }
 
 button, input, select { font: inherit; color: inherit; }

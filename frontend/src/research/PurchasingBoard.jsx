@@ -86,20 +86,20 @@ export default function PurchasingBoard() {
           </section>
           <Findings items={data.findings} />
           <section className="kpis">
-            <SparkKpi label="Lines" value={data.kpis.lines} note={`${num(Math.round(data.kpis.qty))} pieces ordered`} icon={FileText} swatch="blue" color="#60a5fa" spark={spark(data.trends, 'lines')} onClick={() => setList({ view: 'lines', title: 'Purchase lines' })} />
-            <SparkKpi label="Still short" value={data.kpis.open} note={`${num(Math.round(data.kpis.shortQty))} pieces`} tone="tone-open" icon={Hourglass} swatch="amber" color="#fbbf24" spark={spark(data.trends, 'open')} onClick={() => setList({ view: 'open', title: 'Still short' })} />
-            <SparkKpi label="Filled" value={data.kpis.filled} note="Received covers the order" tone="tone-ok" icon={CircleCheck} swatch="green" color="#34d399" spark={spark(data.trends, 'filled')} onClick={() => setList({ view: 'filled', title: 'Filled' })} />
-            <SparkKpi label="Past delivery" value={data.kpis.late} note="Still short after the delivery date" tone="tone-bad" icon={CalendarDays} swatch="pink" color="#fb7185" spark={spark(data.trends, 'late')} onClick={() => setList({ view: 'late', title: 'Past delivery' })} />
-            <SparkKpi label="Vendors" value={data.kpis.vendors} note="In this window" tone="tone-violet" icon={UsersRound} swatch="violet" color="#c4b5fd" spark={spark(data.trends, 'vendors')} />
-            <SparkKpi label="Buyers" value={data.kpis.buyers} note="In this window" tone="tone-ok" icon={UserRound} swatch="teal" color="#34d399" spark={spark(data.trends, 'buyers')} />
+            <SparkKpi label="Lines" value={data.kpis.lines} note={`${num(Math.round(data.kpis.qty))} pieces ordered`} icon={FileText} swatch="blue" color="#2f6fad" spark={spark(data.trends, 'lines')} onClick={() => setList({ view: 'lines', title: 'Purchase lines' })} />
+            <SparkKpi label="Still short" value={data.kpis.open} note={`${num(Math.round(data.kpis.shortQty))} pieces`} tone="tone-open" icon={Hourglass} swatch="amber" color="#b7791f" spark={spark(data.trends, 'open')} onClick={() => setList({ view: 'open', title: 'Still short' })} />
+            <SparkKpi label="Filled" value={data.kpis.filled} note="Received covers the order" tone="tone-ok" icon={CircleCheck} swatch="green" color="#2e7d4f" spark={spark(data.trends, 'filled')} onClick={() => setList({ view: 'filled', title: 'Filled' })} />
+            <SparkKpi label="Past delivery" value={data.kpis.late} note="Still short after the delivery date" tone="tone-bad" icon={CalendarDays} swatch="pink" color="#b42318" spark={spark(data.trends, 'late')} onClick={() => setList({ view: 'late', title: 'Past delivery' })} />
+            <SparkKpi label="Vendors" value={data.kpis.vendors} note="In this window" tone="tone-violet" icon={UsersRound} swatch="violet" color="#5c4d7a" spark={spark(data.trends, 'vendors')} />
+            <SparkKpi label="Buyers" value={data.kpis.buyers} note="In this window" tone="tone-ok" icon={UserRound} swatch="teal" color="#2e7d4f" spark={spark(data.trends, 'buyers')} />
           </section>
           <section className="rings">
             <article className="panel">
               <h2 className="with-ico"><ChartNoAxesColumnIncreasing size={18} /> Filled against still short</h2>
               <p className="muted">A line is short when received quantity is below the order.</p>
               <Donut caption="lines" slices={[
-                { label: 'Filled', value: data.kpis.filled, color: '#3ee0c0', view: 'filled' },
-                { label: 'Still short', value: data.kpis.open, color: '#f0a05a', view: 'open' },
+                { label: 'Filled', value: data.kpis.filled, color: '#2e7d4f', view: 'filled' },
+                { label: 'Still short', value: data.kpis.open, color: '#b7791f', view: 'open' },
               ]} onPick={(slice) => setList({ view: slice.view, title: slice.label })} />
             </article>
             <article className="panel">

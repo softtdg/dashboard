@@ -2,6 +2,7 @@ import { CalendarDays, ChartNoAxesColumnIncreasing, CircleCheck, Hourglass, Pack
 import { Donut } from '../sop/Charts'
 import { SparkKpi, spark } from '../sop/SparkKpi'
 import { days, num } from '../sop/views'
+import { Findings } from '../mark'
 import { Meter, TimeCompare } from './Meter'
 
 const PERIODS = [
@@ -49,16 +50,14 @@ export default function PartsBoard({ data, error, loading, months, filters, onMo
             ))}
             {loading && <span className="muted">Updating…</span>}
           </section>
-          <section className="findings">
-            {data.findings.map((finding) => <p key={finding}>{finding}</p>)}
-          </section>
+          <Findings items={data.findings} />
           <section className="kpis">
-            <SparkKpi label="Parts seen" value={data.kpis.parts} note="On a backorder in this window" icon={Package} swatch="blue" color="#60a5fa" spark={spark(data.trends, 'parts')} onClick={() => onOpenLines({ view: 'lines', title: 'Parts in this window' })} />
-            <SparkKpi label="Still short" value={data.kpis.openParts} note={`${days(data.kpis.medianOpen)} median waiting`} tone="tone-open" icon={Hourglass} swatch="amber" color="#fbbf24" spark={spark(data.trends, 'openParts')} onClick={() => onOpenLines({ view: 'open', title: 'Parts still short' })} />
-            <SparkKpi label="Cleared shortages" value={days(data.kpis.medianClose)} note="Median days to clear" tone="tone-ok" icon={CircleCheck} swatch="green" color="#34d399" spark={spark(data.trends, 'closed')} onClick={() => onOpenLines({ view: 'closed', title: 'Cleared shortages' })} />
-            <SparkKpi label="Pieces still short" value={data.kpis.qtyShort} note="Quantity not received" tone="tone-info" icon={Package} swatch="teal" color="#5eead4" spark={spark(data.trends, 'qtyShort')} onClick={() => onOpenLines({ view: 'open', title: 'Pieces still short' })} />
-            <SparkKpi label="Open purchase lines" value={data.kpis.poLines} note={`${num(data.kpis.poQty)} pieces not received`} tone="tone-open" icon={ShoppingCart} swatch="violet" color="#c4b5fd" spark={spark(data.purchaseTrends, 'poLines')} onClick={() => onOpenPurchases({ title: 'Open purchase lines' })} />
-            <SparkKpi label="Past promised date" value={data.kpis.poLate} note={`${num(data.kpis.vendors)} vendors`} tone="tone-bad" icon={CalendarDays} swatch="pink" color="#fb7185" spark={spark(data.purchaseTrends, 'poLate')} onClick={() => onOpenPurchases({ view: 'late', title: 'Past the promised date' })} />
+            <SparkKpi label="Parts seen" value={data.kpis.parts} note="On a backorder in this window" icon={Package} swatch="blue" color="#2f6fad" spark={spark(data.trends, 'parts')} onClick={() => onOpenLines({ view: 'lines', title: 'Parts in this window' })} />
+            <SparkKpi label="Still short" value={data.kpis.openParts} note={`${days(data.kpis.medianOpen)} median waiting`} tone="tone-open" icon={Hourglass} swatch="amber" color="#b7791f" spark={spark(data.trends, 'openParts')} onClick={() => onOpenLines({ view: 'open', title: 'Parts still short' })} />
+            <SparkKpi label="Cleared shortages" value={days(data.kpis.medianClose)} note="Median days to clear" tone="tone-ok" icon={CircleCheck} swatch="green" color="#2e7d4f" spark={spark(data.trends, 'closed')} onClick={() => onOpenLines({ view: 'closed', title: 'Cleared shortages' })} />
+            <SparkKpi label="Pieces still short" value={data.kpis.qtyShort} note="Quantity not received" tone="tone-info" icon={Package} swatch="teal" color="#2a6f7a" spark={spark(data.trends, 'qtyShort')} onClick={() => onOpenLines({ view: 'open', title: 'Pieces still short' })} />
+            <SparkKpi label="Open purchase lines" value={data.kpis.poLines} note={`${num(data.kpis.poQty)} pieces not received`} tone="tone-open" icon={ShoppingCart} swatch="violet" color="#5c4d7a" spark={spark(data.purchaseTrends, 'poLines')} onClick={() => onOpenPurchases({ title: 'Open purchase lines' })} />
+            <SparkKpi label="Past promised date" value={data.kpis.poLate} note={`${num(data.kpis.vendors)} vendors`} tone="tone-bad" icon={CalendarDays} swatch="pink" color="#b42318" spark={spark(data.purchaseTrends, 'poLate')} onClick={() => onOpenPurchases({ view: 'late', title: 'Past the promised date' })} />
           </section>
 
           <section className="rings">
@@ -68,8 +67,8 @@ export default function PartsBoard({ data, error, loading, months, filters, onMo
               <Donut
                 caption="parts"
                 slices={[
-                  { label: 'Still short', value: data.kpis.openParts, color: '#f0a05a', view: 'open', title: 'Parts still short' },
-                  { label: 'Not short now', value: Math.max(data.kpis.parts - data.kpis.openParts, 0), color: '#3ee0c0', view: 'closed', title: 'Cleared shortages' },
+                  { label: 'Still short', value: data.kpis.openParts, color: '#b7791f', view: 'open', title: 'Parts still short' },
+                  { label: 'Not short now', value: Math.max(data.kpis.parts - data.kpis.openParts, 0), color: '#2e7d4f', view: 'closed', title: 'Cleared shortages' },
                 ]}
                 onPick={(slice) => onOpenLines({ view: slice.view, title: slice.title })}
               />
@@ -93,8 +92,8 @@ export default function PartsBoard({ data, error, loading, months, filters, onMo
               <Donut
                 caption="POs"
                 slices={[
-                  { label: 'Past promised date', value: data.kpis.poLate, color: '#fb7185', view: 'late', title: 'Past the promised date' },
-                  { label: 'Still inside the date', value: Math.max(data.kpis.poLines - data.kpis.poLate, 0), color: '#7dd3fc', view: '', title: 'Open purchase lines' },
+                  { label: 'Past promised date', value: data.kpis.poLate, color: '#b42318', view: 'late', title: 'Past the promised date' },
+                  { label: 'Still inside the date', value: Math.max(data.kpis.poLines - data.kpis.poLate, 0), color: '#3d7ea6', view: '', title: 'Open purchase lines' },
                 ]}
                 onPick={(slice) => onOpenPurchases({ view: slice.view, title: slice.title })}
               />

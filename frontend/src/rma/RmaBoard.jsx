@@ -13,6 +13,7 @@ import {
 import { Donut, Histogram, MonthBars } from '../sop/Charts'
 import { SparkKpi, spark } from '../sop/SparkKpi'
 import { days, num } from '../sop/views'
+import { Findings } from '../mark'
 import { Meter, TimeCompare } from '../supply/Meter'
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -23,9 +24,9 @@ const PERIODS = [
   { value: '0', label: 'All since 2015' },
 ]
 const DISPOSITION_COLOR = {
-  Repair: '#a78bfa',
-  Warranty: '#7dd3fc',
-  Accommodation: '#fb7185',
+  Repair: '#5c4d7a',
+  Warranty: '#3d7ea6',
+  Accommodation: '#b42318',
   Unclassified: '#94a3b8',
 }
 
@@ -97,18 +98,16 @@ export default function RmaBoard() {
       {data && (
         <>
           <FilterBar data={data} filters={filters} onFilters={setFilters} loading={loading} />
-          <section className="findings">
-            {data.findings.map((finding) => <p key={finding}>{finding}</p>)}
-          </section>
+          <Findings items={data.findings} />
           <section className="kpis">
-            <SparkKpi label="RMAs" value={data.kpis.total} note="Logged in this window" icon={FileText} swatch="blue" color="#60a5fa" spark={spark(data.trends, 'total')} onClick={() => setList({ view: 'window', title: 'RMAs' })} />
-            <SparkKpi label="Parts received" value={data.kpis.received} note={`${days(data.kpis.medianReceive)} median`} tone="tone-ok" icon={PackageCheck} swatch="green" color="#34d399" spark={spark(data.trends, 'received')} onClick={() => setList({ view: 'received', title: 'Parts received' })} />
-            <SparkKpi label="No receive date" value={data.kpis.waiting} note="Date missing or not real" tone="tone-open" icon={CalendarOff} swatch="amber" color="#fbbf24" spark={spark(data.trends, 'waiting')} onClick={() => setList({ view: 'waiting', title: 'No receive date' })} />
-            <SparkKpi label="Named defect" value={data.kpis.named} note="A code other than None" tone="tone-info" icon={Tag} swatch="teal" color="#5eead4" spark={spark(data.trends, 'named')} onClick={() => setList({ view: 'named', title: 'Named defect' })} />
-            <SparkKpi label="Coded None" value={data.kpis.blank} note="No defect was named" tone="tone-bad" icon={CircleOff} swatch="pink" color="#fb7185" spark={spark(data.trends, 'blank')} onClick={() => setList({ view: 'blank', title: 'Coded None' })} />
-            <SparkKpi label="Repair" value={data.kpis.repairCount} note={`${num(data.kpis.repairQty)} pieces`} icon={Wrench} swatch="violet" color="#c4b5fd" spark={spark(data.trends, 'repair')} onClick={() => setList({ view: 'window', item: 'Repair', title: 'Repair' })} />
-            <SparkKpi label="Warranty" value={data.kpis.warrantyCount} note={`${num(data.kpis.warrantyQty)} pieces`} icon={Shield} swatch="blue" color="#7dd3fc" spark={spark(data.trends, 'warranty')} onClick={() => setList({ view: 'window', item: 'Warranty', title: 'Warranty' })} />
-            <SparkKpi label="Accommodation" value={data.kpis.accomCount} note={`${num(data.kpis.accomQty)} pieces`} icon={Handshake} swatch="green" color="#34d399" spark={spark(data.trends, 'accom')} onClick={() => setList({ view: 'window', item: 'Accommodation', title: 'Accommodation' })} />
+            <SparkKpi label="RMAs" value={data.kpis.total} note="Logged in this window" icon={FileText} swatch="blue" color="#2f6fad" spark={spark(data.trends, 'total')} onClick={() => setList({ view: 'window', title: 'RMAs' })} />
+            <SparkKpi label="Parts received" value={data.kpis.received} note={`${days(data.kpis.medianReceive)} median`} tone="tone-ok" icon={PackageCheck} swatch="green" color="#2e7d4f" spark={spark(data.trends, 'received')} onClick={() => setList({ view: 'received', title: 'Parts received' })} />
+            <SparkKpi label="No receive date" value={data.kpis.waiting} note="Date missing or not real" tone="tone-open" icon={CalendarOff} swatch="amber" color="#b7791f" spark={spark(data.trends, 'waiting')} onClick={() => setList({ view: 'waiting', title: 'No receive date' })} />
+            <SparkKpi label="Named defect" value={data.kpis.named} note="A code other than None" tone="tone-info" icon={Tag} swatch="teal" color="#2a6f7a" spark={spark(data.trends, 'named')} onClick={() => setList({ view: 'named', title: 'Named defect' })} />
+            <SparkKpi label="Coded None" value={data.kpis.blank} note="No defect was named" tone="tone-bad" icon={CircleOff} swatch="pink" color="#b42318" spark={spark(data.trends, 'blank')} onClick={() => setList({ view: 'blank', title: 'Coded None' })} />
+            <SparkKpi label="Repair" value={data.kpis.repairCount} note={`${num(data.kpis.repairQty)} pieces`} icon={Wrench} swatch="violet" color="#5c4d7a" spark={spark(data.trends, 'repair')} onClick={() => setList({ view: 'window', item: 'Repair', title: 'Repair' })} />
+            <SparkKpi label="Warranty" value={data.kpis.warrantyCount} note={`${num(data.kpis.warrantyQty)} pieces`} icon={Shield} swatch="blue" color="#3d7ea6" spark={spark(data.trends, 'warranty')} onClick={() => setList({ view: 'window', item: 'Warranty', title: 'Warranty' })} />
+            <SparkKpi label="Accommodation" value={data.kpis.accomCount} note={`${num(data.kpis.accomQty)} pieces`} icon={Handshake} swatch="green" color="#2e7d4f" spark={spark(data.trends, 'accom')} onClick={() => setList({ view: 'window', item: 'Accommodation', title: 'Accommodation' })} />
           </section>
 
           <section className="rings">
@@ -118,8 +117,8 @@ export default function RmaBoard() {
               <Donut
                 caption="RMAs"
                 slices={[
-                  { label: 'Parts received', value: data.kpis.received, color: '#3ee0c0', view: 'received' },
-                  { label: 'No receive date', value: data.kpis.waiting, color: '#f0a05a', view: 'waiting' },
+                  { label: 'Parts received', value: data.kpis.received, color: '#2e7d4f', view: 'received' },
+                  { label: 'No receive date', value: data.kpis.waiting, color: '#b7791f', view: 'waiting' },
                 ]}
                 onPick={(slice) => setList({ view: slice.view, title: slice.label })}
               />

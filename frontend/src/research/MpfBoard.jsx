@@ -81,36 +81,36 @@ export default function MpfBoard() {
           </section>
           <Findings items={data.findings} />
           <section className="kpis">
-            <SparkKpi label="Requests" value={data.kpis.requests} note={`${num(data.kpis.lines)} sheet lines`} icon={ClipboardList} swatch="blue" color="#60a5fa" spark={spark(data.trends, 'requests')} onClick={() => setList({ view: 'requests', title: 'MPF requests' })} />
-            <SparkKpi label="Pending" value={data.kpis.waiting} note="Still in the request log" tone="tone-open" icon={Hourglass} swatch="amber" color="#fbbf24" spark={spark(data.trends, 'waiting')} onClick={() => setList({ view: 'waiting', title: 'Pending requests' })} />
-            <SparkKpi label="Approved" value={data.kpis.approved} note={data.kpis.medianApprove == null ? 'No approval time yet' : `${data.kpis.medianApprove}d median to approve`} tone="tone-ok" icon={CircleCheck} swatch="green" color="#34d399" spark={spark(data.trends, 'approved')} onClick={() => setList({ view: 'approved', title: 'Approved requests' })} />
-            <SparkKpi label="Rejected" value={data.kpis.rejected} note="Turned down in the request log" tone="tone-bad" icon={CircleX} swatch="pink" color="#fb7185" spark={spark(data.trends, 'rejected')} onClick={() => setList({ view: 'rejected', title: 'Rejected requests' })} />
-            <SparkKpi label="Picked" value={data.kpis.picked} note={`${num(data.kpis.toPick)} approved and not picked yet`} icon={PackageCheck} swatch="teal" color="#5eead4" spark={spark(data.trends, 'picked')} onClick={() => setList({ view: 'picked', title: 'Picked lists' })} />
-            <SparkKpi label="Still short" value={data.kpis.shortLines} note={`MPF backorder, ${num(data.kpis.shortQty)} pieces not received`} tone="tone-bad" icon={Package} swatch="pink" color="#fb7185" spark={spark(data.shortTrends, 'short')} onClick={() => setList({ view: 'short', title: 'MPF backorder still short' })} />
-            <SparkKpi label="Asked by" value={data.kpis.requesters} note="People who requested an MPF" icon={UsersRound} swatch="violet" color="#c4b5fd" spark={spark(data.trends, 'requesters')} />
+            <SparkKpi label="Requests" value={data.kpis.requests} note={`${num(data.kpis.lines)} sheet lines`} icon={ClipboardList} swatch="blue" color="#2f6fad" spark={spark(data.trends, 'requests')} onClick={() => setList({ view: 'requests', title: 'MPF requests' })} />
+            <SparkKpi label="Pending" value={data.kpis.waiting} note="Still in the request log" tone="tone-open" icon={Hourglass} swatch="amber" color="#b7791f" spark={spark(data.trends, 'waiting')} onClick={() => setList({ view: 'waiting', title: 'Pending requests' })} />
+            <SparkKpi label="Approved" value={data.kpis.approved} note={data.kpis.medianApprove == null ? 'No approval time yet' : `${data.kpis.medianApprove}d median to approve`} tone="tone-ok" icon={CircleCheck} swatch="green" color="#2e7d4f" spark={spark(data.trends, 'approved')} onClick={() => setList({ view: 'approved', title: 'Approved requests' })} />
+            <SparkKpi label="Rejected" value={data.kpis.rejected} note="Turned down in the request log" tone="tone-bad" icon={CircleX} swatch="pink" color="#b42318" spark={spark(data.trends, 'rejected')} onClick={() => setList({ view: 'rejected', title: 'Rejected requests' })} />
+            <SparkKpi label="Picked" value={data.kpis.picked} note={`${num(data.kpis.toPick)} approved and not picked yet`} icon={PackageCheck} swatch="teal" color="#2a6f7a" spark={spark(data.trends, 'picked')} onClick={() => setList({ view: 'picked', title: 'Picked lists' })} />
+            <SparkKpi label="Still short" value={data.kpis.shortLines} note={`MPF backorder, ${num(data.kpis.shortQty)} pieces not received`} tone="tone-bad" icon={Package} swatch="pink" color="#b42318" spark={spark(data.shortTrends, 'short')} onClick={() => setList({ view: 'short', title: 'MPF backorder still short' })} />
+            <SparkKpi label="Asked by" value={data.kpis.requesters} note="People who requested an MPF" icon={UsersRound} swatch="violet" color="#5c4d7a" spark={spark(data.trends, 'requesters')} />
           </section>
           <article className="panel">
             <h2 className="with-ico"><ChartNoAxesColumnIncreasing size={18} /> MPF pending, approved, and rejected</h2>
             <p className="muted">Only mpfStatus 1. Pending is still in the request log. Approved and rejected are the admin decision.</p>
             <Donut caption="MPF requests" keepZero slices={[
-              { label: 'Pending', value: data.kpis.waiting, color: '#f0a05a', view: 'waiting' },
-              { label: 'Approved', value: data.kpis.approved, color: '#3ee0c0', view: 'approved' },
-              { label: 'Rejected', value: data.kpis.rejected, color: '#fb7185', view: 'rejected' },
+              { label: 'Pending', value: data.kpis.waiting, color: '#b7791f', view: 'waiting' },
+              { label: 'Approved', value: data.kpis.approved, color: '#2e7d4f', view: 'approved' },
+              { label: 'Rejected', value: data.kpis.rejected, color: '#b42318', view: 'rejected' },
             ]} onPick={(slice) => setList({ view: slice.view, title: `MPF ${slice.label.toLowerCase()}` })} />
           </article>
           <article className="panel">
             <h2 className="with-ico"><ClipboardList size={18} /> Inventory pick lists</h2>
             <p className="muted">Only mpfStatus 0. Pending, accepted, and rejected are this pick list's own status. Approved MPFs stay in the MPF cards above.</p>
             <section className="kpis">
-              <SparkKpi label="Pick lists" value={data.inventory.lists} note={`${num(data.inventory.lines)} sheet lines`} icon={ClipboardList} swatch="blue" color="#60a5fa" spark={spark(data.invTrends, 'lists')} onClick={() => setList({ view: 'inv', title: 'Inventory pick lists' })} />
-              <SparkKpi label="Pending" value={data.inventory.pending} note="Waiting to be accepted" tone="tone-open" icon={Hourglass} swatch="amber" color="#fbbf24" spark={spark(data.invTrends, 'pending')} onClick={() => setList({ view: 'invPending', title: 'Inventory pending' })} />
-              <SparkKpi label="Accepted" value={data.inventory.accepted} note="Warehouse accepted the pick list" tone="tone-ok" icon={CircleCheck} swatch="green" color="#34d399" spark={spark(data.invTrends, 'accepted')} onClick={() => setList({ view: 'invAccepted', title: 'Inventory accepted' })} />
-              <SparkKpi label="Rejected" value={data.inventory.rejected} note="Turned down before the pick" tone="tone-bad" icon={CircleX} swatch="pink" color="#fb7185" spark={spark(data.invTrends, 'rejected')} onClick={() => setList({ view: 'invRejected', title: 'Inventory rejected' })} />
+              <SparkKpi label="Pick lists" value={data.inventory.lists} note={`${num(data.inventory.lines)} sheet lines`} icon={ClipboardList} swatch="blue" color="#2f6fad" spark={spark(data.invTrends, 'lists')} onClick={() => setList({ view: 'inv', title: 'Inventory pick lists' })} />
+              <SparkKpi label="Pending" value={data.inventory.pending} note="Waiting to be accepted" tone="tone-open" icon={Hourglass} swatch="amber" color="#b7791f" spark={spark(data.invTrends, 'pending')} onClick={() => setList({ view: 'invPending', title: 'Inventory pending' })} />
+              <SparkKpi label="Accepted" value={data.inventory.accepted} note="Warehouse accepted the pick list" tone="tone-ok" icon={CircleCheck} swatch="green" color="#2e7d4f" spark={spark(data.invTrends, 'accepted')} onClick={() => setList({ view: 'invAccepted', title: 'Inventory accepted' })} />
+              <SparkKpi label="Rejected" value={data.inventory.rejected} note="Turned down before the pick" tone="tone-bad" icon={CircleX} swatch="pink" color="#b42318" spark={spark(data.invTrends, 'rejected')} onClick={() => setList({ view: 'invRejected', title: 'Inventory rejected' })} />
             </section>
             <Donut caption="inventory" keepZero slices={[
-              { label: 'Pending', value: data.inventory.pending, color: '#f0a05a', view: 'invPending' },
-              { label: 'Accepted', value: data.inventory.accepted, color: '#3ee0c0', view: 'invAccepted' },
-              { label: 'Rejected', value: data.inventory.rejected, color: '#fb7185', view: 'invRejected' },
+              { label: 'Pending', value: data.inventory.pending, color: '#b7791f', view: 'invPending' },
+              { label: 'Accepted', value: data.inventory.accepted, color: '#2e7d4f', view: 'invAccepted' },
+              { label: 'Rejected', value: data.inventory.rejected, color: '#b42318', view: 'invRejected' },
             ]} onPick={(slice) => setList({ view: slice.view, title: `Inventory ${slice.label.toLowerCase()}` })} />
           </article>
           <MonthPanel

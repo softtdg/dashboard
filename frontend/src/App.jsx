@@ -16,19 +16,24 @@ import MpfBoard from './research/MpfBoard'
 import SalesBoard from './research/SalesBoard'
 
 const TABS = [
-  { id: 'sop', label: 'SOP', name: 'SOP', tone: 'copper', icon: FileText },
-  { id: 'backorder', label: 'Backorder', name: 'Backorder', tone: 'rose', icon: Package },
-  { id: 'parts', label: 'Parts', name: 'Parts', tone: 'sky', icon: Cog },
-  { id: 'rma', label: 'RMA', name: 'RMA', tone: 'violet', icon: RefreshCcw },
-  { id: 'design', label: 'Design', name: 'Design', tone: 'teal', icon: Pencil },
-  { id: 'purchasing', label: 'Purchasing', name: 'Purchasing', tone: 'sand', icon: ShoppingCart },
-  { id: 'sales', label: 'Sales', name: 'Sales', tone: 'sky', icon: House },
-  { id: 'inventory', label: 'Inventory', name: 'Inventory', tone: 'teal', icon: Layers },
-  { id: 'mpf', label: 'MPF', name: 'MPF', tone: 'amber', icon: ClipboardList },
+  { id: 'sop', label: 'SOP', icon: FileText },
+  { id: 'backorder', label: 'Backorder', icon: Package },
+  { id: 'parts', label: 'Parts', icon: Cog },
+  { id: 'rma', label: 'RMA', icon: RefreshCcw },
+  { id: 'design', label: 'Design', icon: Pencil },
+  { id: 'purchasing', label: 'Purchasing', icon: ShoppingCart },
+  { id: 'sales', label: 'Sales', icon: House },
+  { id: 'inventory', label: 'Inventory', icon: Layers },
+  { id: 'mpf', label: 'MPF', icon: ClipboardList },
 ]
 
+function tabFromPath(path = window.location.pathname) {
+  const slug = path.replace(/^\/+|\/+$/g, '').split('/')[0]
+  return TABS.some((item) => item.id === slug) ? slug : 'sop'
+}
+
 export default function App() {
-  const [tab, setTab] = useState('sop')
+  const [tab, setTab] = useState(() => tabFromPath())
   const [months, setMonths] = useState('24')
   const [filters, setFilters] = useState({ customer: '', program: '', leadHand: '', location: '' })
   const [data, setData] = useState(null)
@@ -90,37 +95,68 @@ export default function App() {
     return () => controller.abort()
   }, [params, tab])
 
+  function openTab(next) {
+    const slug = tabFromPath(`/${next}`)
+    if (window.location.pathname !== `/${slug}`) {
+      window.history.pushState(null, '', `/${slug}`)
+    }
+    setTab(slug)
+    setList(null)
+    setDetailId(null)
+    setSupply(null)
+  }
+
+  useEffect(() => {
+    const slug = tabFromPath()
+    if (window.location.pathname !== `/${slug}`) {
+      window.history.replaceState(null, '', `/${slug}`)
+    }
+    document.title = `${TABS.find((item) => item.id === slug).label} Dashboard`
+    function onPop() {
+      const next = tabFromPath()
+      setTab(next)
+      setList(null)
+      setDetailId(null)
+      setSupply(null)
+      document.title = `${TABS.find((item) => item.id === next).label} Dashboard`
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  useEffect(() => {
+    const currentTab = TABS.find((item) => item.id === tab)
+    document.title = `${currentTab.label} Dashboard`
+  }, [tab])
+
   const current = TABS.find((item) => item.id === tab)
 
   return (
-    <div className={`app tone-${current?.tone || 'copper'}`}>
+    <div className="app">
       <div className="shell">
         <div className="brand">
           <img src={logo} alt="TDG Transit Design Group" />
         </div>
-        <div className="shell-id">
-          <span className="shell-kicker">Research</span>
-          <p className="shell-name">{current?.name} <em>Dashboard</em></p>
-        </div>
+        <p className="shell-name">{current?.label} Dashboard</p>
       </div>
 
       <div className="stage">
       <nav className="tabs" aria-label="Dashboards">
         {TABS.map((item) => (
-          <button
+          <a
             key={item.id}
-            type="button"
+            href={`/${item.id}`}
             className={tab === item.id ? 'on' : ''}
-            onClick={() => {
-              setTab(item.id)
-              setList(null)
-              setDetailId(null)
-              setSupply(null)
+            aria-current={tab === item.id ? 'page' : undefined}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+              event.preventDefault()
+              openTab(item.id)
             }}
           >
             <span className="tab-ico"><item.icon size={18} strokeWidth={1.8} /></span>
             {item.label}
-          </button>
+          </a>
         ))}
       </nav>
 

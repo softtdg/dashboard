@@ -75,18 +75,18 @@ export default function InventoryBoard() {
           </section>
           <Findings items={data.findings} />
           <section className="kpis">
-            <SparkKpi label="Parts" value={data.kpis.parts} note={filters.region === 'USA' ? 'USA stock file' : filters.region === 'Canada' ? 'Canada stock file' : 'Canada and USA files'} icon={Package} swatch="blue" color="#60a5fa" onClick={() => setList({ view: 'parts', title: filters.region === 'USA' ? 'USA parts' : filters.region === 'Canada' ? 'Canada parts' : 'Canada and USA parts' })} />
-            <SparkKpi label="In stock" value={data.kpis.stocked} note={`${num(data.kpis.qty)} pieces`} tone="tone-ok" icon={PackageCheck} swatch="green" color="#34d399" onClick={() => setList({ view: 'stocked', title: 'In stock' })} />
-            <SparkKpi label="Nothing on hand" value={data.kpis.zero} note="Quantity is zero" tone="tone-bad" icon={PackageX} swatch="pink" color="#fb7185" onClick={() => setList({ view: 'zero', title: 'Nothing on hand' })} />
-            <SparkKpi label="On-hand value" value={data.kpis.value} note="Quantity times stored unit price" tone="tone-info" icon={CircleDollarSign} swatch="amber" color="#fbbf24" />
-            <SparkKpi label="Locations" value={data.kpis.locations} note="Places with stock" icon={MapPin} swatch="teal" color="#5eead4" />
+            <SparkKpi label="Parts" value={data.kpis.parts} note={filters.region === 'USA' ? 'USA stock file' : filters.region === 'Canada' ? 'Canada stock file' : 'Canada and USA files'} icon={Package} swatch="blue" color="#2f6fad" onClick={() => setList({ view: 'parts', title: filters.region === 'USA' ? 'USA parts' : filters.region === 'Canada' ? 'Canada parts' : 'Canada and USA parts' })} />
+            <SparkKpi label="In stock" value={data.kpis.stocked} note={`${num(data.kpis.qty)} pieces`} tone="tone-ok" icon={PackageCheck} swatch="green" color="#2e7d4f" onClick={() => setList({ view: 'stocked', title: 'In stock' })} />
+            <SparkKpi label="Nothing on hand" value={data.kpis.zero} note="Quantity is zero" tone="tone-bad" icon={PackageX} swatch="pink" color="#b42318" onClick={() => setList({ view: 'zero', title: 'Nothing on hand' })} />
+            <SparkKpi label="On-hand value" value={data.kpis.value} note="Quantity times stored unit price" tone="tone-info" icon={CircleDollarSign} swatch="amber" color="#b7791f" />
+            <SparkKpi label="Locations" value={data.kpis.locations} note="Places with stock" icon={MapPin} swatch="teal" color="#2a6f7a" />
           </section>
           <article className="panel">
             <h2 className="with-ico"><ChartNoAxesColumnIncreasing size={18} /> In stock against empty</h2>
             <p className="muted">Empty means the quantity on hand is zero.</p>
             <Donut caption="parts" slices={[
-              { label: 'In stock', value: data.kpis.stocked, color: '#3ee0c0', view: 'stocked' },
-              { label: 'Nothing on hand', value: data.kpis.zero, color: '#fb7185', view: 'zero' },
+              { label: 'In stock', value: data.kpis.stocked, color: '#2e7d4f', view: 'stocked' },
+              { label: 'Nothing on hand', value: data.kpis.zero, color: '#b42318', view: 'zero' },
             ]} onPick={(slice) => setList({ view: slice.view, title: slice.label })} />
           </article>
           <section className="ranks">

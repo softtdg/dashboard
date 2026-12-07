@@ -1,3 +1,4 @@
+import { mark } from '../mark'
 import { days } from '../sop/views'
 
 export function Meter({ rows, max, tone = '', onPick }) {
@@ -15,7 +16,7 @@ export function Meter({ rows, max, tone = '', onPick }) {
             <span className={`barline ${tone}`}>
               <span style={{ width: `${Math.max(row.amount ? 4 : 0, (row.amount / peak) * 100)}%` }} />
             </span>
-            {row.note ? <small>{row.note}</small> : null}
+            {row.note ? <small>{mark(row.note)}</small> : null}
           </button>
         </li>
       ))}
